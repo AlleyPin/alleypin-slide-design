@@ -17,8 +17,16 @@
   body{margin:0;font-family:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif}
   .slide{width:1280px;height:720px;background:var(--bg);position:relative;overflow:hidden}
   .corner-rect{position:absolute;left:64px;top:0;width:78px;height:30px;background:var(--blue)}
-  .title{position:absolute;left:64px;top:52px;right:64px}
-  .title h1{font-size:32px;font-weight:800;color:var(--navy);font-family:"Noto Sans TC",sans-serif}
+  /* === 頁首（2026-12-04 定版，見 SKILL.md「內容頁框架」頁首表）：預設＝Google 簡報那套（Noto）；<body class="kn"> 切 Keynote／PPTX 那套（LINE Seed） === */
+  .eyebrow{position:absolute;left:64px;top:47.52px;font-size:21.33px;font-weight:700;color:var(--orange);line-height:1.448;white-space:nowrap}
+  .title{position:absolute;left:64px;right:64px;top:82.08px}
+  .title h1{font-size:41.33px;font-weight:700;color:var(--navy);line-height:1.448;white-space:nowrap;font-family:"Noto Sans TC",sans-serif}
+  .sub{position:absolute;left:64px;right:64px;top:138px;font-size:24px;color:var(--muted);line-height:1.448}
+  body.kn .eyebrow,body.kn .title h1,body.kn .sub{font-family:"LINE Seed TW_OTF","LINE Seed TW_TTF","LINE Seed TW","Noto Sans TC",sans-serif;line-height:normal}
+  body.kn .eyebrow{top:50.67px;font-size:13.33px;letter-spacing:.2em;text-transform:uppercase}
+  body.kn .title{top:67.6px}
+  body.kn .title h1{font-size:36px;font-weight:800;letter-spacing:.05em}
+  body.kn .sub{top:121.9px;font-size:21.33px;font-weight:700;letter-spacing:.08em}
 
   /* 滿版橫向 row */
   .tiers{position:absolute;left:64px;right:64px;top:166px}

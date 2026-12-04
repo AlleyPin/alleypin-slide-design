@@ -4,7 +4,7 @@ description: Use when creating, designing, or producing an AlleyPin-branded pres
 ---
 
 # AlleyPin 簡報設計規範
-*最後更新：2026.9.14*
+*最後更新：2026.12.4*
 
 AlleyPin 品牌簡報 = **深藍主調 + 幾何色塊 + 橘色點綴**，乾淨、專業、留白足。
 用 HTML 當製作原稿（1280×720 / 16:9），再轉成 PPTX、Google 簡報或 Keynote。
@@ -59,6 +59,8 @@ AlleyPin 品牌簡報 = **深藍主調 + 幾何色塊 + 橘色點綴**，乾淨�
 `"LINE Seed TW_OTF","LINE Seed TW_TTF","LINE Seed TW","Noto Sans TC"`
 **⚠️ macOS 實際安裝的家族名多帶後綴（`LINE Seed TW_OTF` / `LINE Seed TW_TTF`）——只寫 `LINE Seed TW` 會對不上、靜默 fallback 到 Noto。** 家族名以你機器為準，用 `system_profiler SPFontsDataType | grep -i "line seed"` 查。沒裝就維持 Noto，別硬塞。
 
+**頁首字級也跟著輸出格式換**：Google 簡報一套、Keynote／PPTX 離線一套，座標、字級、字距和 pptxgenjs 照抄寫法見「內容頁框架」的頁首表。
+
 ## 色盤
 
 | 角色 | 色碼 | 用途 |
@@ -79,21 +81,22 @@ AlleyPin 品牌簡報 = **深藍主調 + 幾何色塊 + 橘色點綴**，乾淨�
 
 ## 字級與行距（規範值＝Keynote 檢閱器顯示的 pt；HTML 模板用 px，換算 px = pt × ⅔）
 
-> 校準來源：2026-07-09 依《脂肪肝 AI-PRM 年會演講版》（公版 1920×1080 畫布）定案，以 Keynote 呈現為主。
+> 校準來源：2026-07-09 依《脂肪肝 AI-PRM 年會演講版》（公版 1920×1080 畫布）定案，以 Keynote 呈現為主。頁首三列（主標、副標、eyebrow）2026-12-04 改為依輸出格式兩套，座標與照抄寫法見「內容頁框架」的頁首表。
 
 | 元素 | Keynote pt | HTML px |
 |---|---|---|
 | 封面大標 | 75–78 | 50–52 |
-| 內容頁主標題 | **48** | 32 |
-| 內容頁副標題 | **36** | 24 |
+| 內容頁主標題 | **Google 62／Keynote・PPTX 54** | 41.33／36 |
+| 內容頁副標題 | **Google 36／Keynote・PPTX 32** | 24／21.33 |
 | 敘述內文・卡片說明（**中文下限**） | **≥24** | ≥16 |
 | 內頁結語帶／重點訊息帶（底部統整全頁那一行） | **固定 28** | 18.67 |
-| eyebrow（主標上方橘色英文小亮點）・標籤 | 20 | 13.5 |
+| eyebrow（主標上方的橘色小字） | **Google 32／Keynote・PPTX 20** | 21.33／13.33 |
+| 標籤（卡片欄名、右側小 caption） | 20 | 13.5 |
 | 大數字 | 57–96（粗體、tabular） | 38–64 |
 | 頁碼・免責聲明・來源出處・聯絡頁尾 | 不受下限限制（chrome，維持模板值） | — |
 
 **內頁的描述型 / 列點型 / 統整型文案，一律不得小於 24pt（16px）**——演講投影距離下看不清。**任何輸出格式（HTML / PPTX / Keynote / Google）都適用，沒有例外的格式。**
-- **可以小於 24pt（20–22pt / 13.5–14.5px）的只有兩類**：① chrome——置底 AlleyPin 字樣、頁碼、資料來源 / 出處、免責 / 警語；② eyebrow・標籤（上表 20pt 那類，含卡片欄名如「初診轉換」、右側小 caption）。**注意：關係圖 / 圖表裡的節點文字、資料標籤算「內容」不算標籤，一律 ≥24pt，別因為它塞在小圓圈裡就縮小。**
+- **可以小於 24pt（20–22pt / 13.5–14.5px）的只有兩類**：① chrome——置底 AlleyPin 字樣、頁碼、資料來源 / 出處、免責 / 警語；② Keynote 版 eyebrow（20pt）與標籤（上表 20pt 那類，含卡片欄名如「初診轉換」、右側小 caption）。**注意：關係圖 / 圖表裡的節點文字、資料標籤算「內容」不算標籤，一律 ≥24pt，別因為它塞在小圓圈裡就縮小。**
 - **這兩類以外、內頁看得到的每一段文字，都要 ≥24pt。** 判不準就當它是內文、給 24pt。
 - **內頁底部的結語帶 / 重點訊息帶（統整全頁的那一行）固定 28pt**（不是「≥24 就好」，是剛好 28）——PPTX / Keynote / Google 同源，三者都是 28。HTML 模板寫 `18.67px`（×1.5 = 28）。
 
@@ -151,6 +154,36 @@ s.addShape("rect",{x:u(1147),y:u(423),w:u(133),h:u(297),fill:{color:"1C3667"}});
 
 - 底色 `#EDEEF3`
 - 左上小矩形 `#1D4A82`：**貼齊最上緣**、左邊距 64px
+- **頁首（小橘字・主標・副標）——依輸出格式兩套，2026-12-04 定版**：兩套都是 Hsing 在成品上親手調的（Google 簡報取自《行銷部 2026 回顧與 2027 規劃》p.02，Keynote 取自《風澤中醫公司介紹 & HIS 功能藍圖》第 2–9 頁）。**照輸出格式整套套用，兩套不要混用**——Google 版小橘字 32pt、Keynote 版 20pt，是刻意不同。
+
+  | 元素 | Google 簡報（Noto Sans TC） | Keynote／PPTX 離線（LINE Seed TW） |
+  |---|---|---|
+  | 小橘字 eyebrow `#F19D48` | X 1.33、Y 0.99 英寸，高 0.46；**32pt** 粗體；不加字距 | 位置 (96, 76)，高 32；**20pt** `LINE Seed TW_OTF Bold`；字距 4pt；英文全大寫 |
+  | 主標 `#14203C` | X 1.33、Y 1.71 英寸，高 1；**62pt** 粗體 | 位置 (96, 101)，高 87；**54pt** `LINE Seed TW_OTF ExtraBold`；字距 2.7pt；行距 0.758 |
+  | 副標 `#67727E` | X 1.33、Y 2.88 英寸，高 0.75；**36pt** 一般字（Hsing 未另定，沿用年度回顧簡報） | 位置 (96, 183)，高 52；**32pt** `LINE Seed TW_OTF Bold`；字距 2.56pt；行距 1.0 |
+  | 內容區起點（副標**文字**下緣再往下約 20px；不是從文字框下緣算） | **y≈184px**（副標文字下緣約 164） | **y≈170px**（Keynote 255pt；副標文字下緣約 148） |
+
+  Google 欄的英寸是 Google 簡報「格式選項」面板顯示的值（頁面 26.667×15 英寸）；Keynote 欄是 Keynote 檢閱器「排列」顯示的 pt（1920×1080）。pptxgenjs 照抄（前提同「產出與轉檔」：`kn1920` 版面、`u=px=>px/48`）：
+```js
+// Google 簡報頁首（Noto Sans TC）
+function headGS(s, eyebrow, title, sub){
+  s.addShape("rect",{ x:u(64), y:0, w:u(78), h:u(30), fill:{color:"1D4A82"}, line:{type:"none"} });
+  if(eyebrow) s.addText(eyebrow,{ x:u(64), y:u(47.52), w:u(1152), h:u(22.08), fontFace:"Noto Sans TC", fontSize:32, bold:true, color:"F19D48", margin:0, valign:"top" });
+  s.addText(title,{ x:u(64), y:u(82.08), w:u(1152), h:u(48), fontFace:"Noto Sans TC", fontSize:62, bold:true, color:"14203C", margin:0, valign:"top" });
+  if(sub) s.addText(sub,{ x:u(64), y:u(138), w:u(1152), h:u(36), fontFace:"Noto Sans TC", fontSize:36, color:"67727E", margin:0, valign:"top" });
+}
+// Keynote／PPTX 離線頁首（LINE Seed TW；粗細靠字型名稱，不用 bold:true）
+function headKN(s, eyebrow, title, sub){
+  s.addShape("rect",{ x:u(64), y:0, w:u(78), h:u(30), fill:{color:"1D4A82"}, line:{type:"none"} });
+  if(eyebrow) s.addText(eyebrow.toUpperCase(),{ x:u(64), y:u(50.67), w:u(1152), h:u(21.33), fontFace:"LINE Seed TW_OTF Bold", fontSize:20, charSpacing:4, color:"F19D48", margin:0, valign:"top" });
+  s.addText(title,{ x:u(64), y:u(67.6), w:u(1152), h:u(58), fontFace:"LINE Seed TW_OTF ExtraBold", fontSize:54, charSpacing:2.7, lineSpacingMultiple:0.758, color:"14203C", margin:0, valign:"top" });
+  if(sub) s.addText(sub,{ x:u(64), y:u(121.9), w:u(1152), h:u(34.67), fontFace:"LINE Seed TW_OTF Bold", fontSize:32, charSpacing:2.56, lineSpacingMultiple:1.0, color:"67727E", margin:0, valign:"top" });
+}
+```
+  - 實測（2026-12-04）：`headKN` 產的 pptx 用 Keynote 開，三個文字框讀回 `LINESeedTW_OTF-Bold 20pt (96,76)`、`LINESeedTW_OTF-ExtraBold 54pt (96,101)`、`LINESeedTW_OTF-Bold 32pt (96,183)`，跟風澤簡報一致；`headGS` 上傳 Google 簡報後，格式選項讀回小橘字 X 1.33／Y 0.99、32pt，主標 Y 1.71、62pt，跟年度回顧簡報 p.02 一致。
+  - **主標以一行為原則**：Google 62pt 一行約 27 個全形字，Keynote 54pt（含字距）約 30 個；放不下先改短，不縮字級。
+  - 本機沒裝 LINE Seed 時，PPTX 離線照 `headKN` 的位置與字級，字型換成 Noto Sans TC、粗細改用 `bold:true`。
+  - HTML 模板的頁首是 Google 那套（模板預設 Noto）；要預覽 Keynote 版，在 `<body>` 加 `class="kn"`。
 - 底部細藍 bar `#1D4A82`：左側白字「AlleyPin」、右下白色頁碼，格式**「現在頁 / 總頁數」**（如 `04 / 10`，補零兩位）
 - **頁尾兩種**：① 基本＝藍條（如上）；② 聯絡頁尾（公版 p.62）＝藍條上方靠右加 `www.alleypin.com/tw ｜ @alleypin ｜ +886 2 2745 7177`（細直線分隔、官網字為連結），適合封底 / 聯絡頁。〔聯絡資訊請以最新公司資料為準〕
 - **垂直節奏（內容頁有「底部結語帶」時必守，2026-09-14 Novartis 提案實測定案）**：常見錯是內容從副標下方隔一大段才開始排，一路往下擠，結語帶只好貼著頁尾藍條（實測只剩 18px，看起來像沒排好）。**先定結語帶位置，再把內容往上收**，三個距離照下表量：
@@ -162,9 +195,9 @@ s.addShape("rect",{x:u(1147),y:u(423),w:u(133),h:u(297),fill:{color:"1C3667"}});
   | 內容區最後一個元素下緣 → 結語帶上緣 | **約 24–32px**（多出的空間拿去放大內容，不是留白） | 約 36–48pt |
   | 單行結語帶（頁尾藍條 40px 高、在 y=680） | top **588**、固定高 58（`padding:15px 28px`、字 18.67px、行高 1.45） | top 882、高 87 |
 
-  - **有橘色 eyebrow 的頁首座標**（本表量測基準）：eyebrow top 44 → 主標 top 66（32px）→ 副標緊接（24px）、下緣約 y=141 → 內容從 **y≈160** 開始。
+  - **頁首座標照上面的頁首表**（2026-12-04 起）：Google 簡報內容從 **y≈184**、Keynote／PPTX 從 **y≈170** 開始；本表其他距離不變。9/14 量測時用的舊頁首（eyebrow top 44、主標 top 66、內容 y≈160）已停用。
   - 「第一個內容元素」＝內容區最上方的卡片／圖表外框，或卡片上方的小標籤文字，**取較高的那個**。
-  - **⚠️ 模板與本表的關係**：`content-page.html`／`flow-chain.html` 的 band 放在頁面中段（top 470／452、padding 24），是**色彩與元件示意，不是底部結語帶的座標**；模板標題也沒有 eyebrow。做「頁底結語帶」版型時，頁首與結語帶座標**一律照本表**，別照抄模板數字。
+  - **⚠️ 模板與本表的關係**：`content-page.html`／`flow-chain.html` 的 band 放在頁面中段（top 470／452、padding 24），是**色彩與元件示意，不是底部結語帶的座標**。做「頁底結語帶」版型時，頁首照頁首表、結語帶座標**一律照本表**，別照抄模板數字。
 
   - **結語帶一律單行、不可換行**：放不下就**改文案**（刪重複的子句、換短詞），**不准縮字級、不准加高成兩行**。字數預算：結語帶內文可用寬 1096px（左右各 64 邊距＋28 內距），**文字實寬 ≤ 90%（約 985px）**才算安全——轉 Keynote／pptx 後字寬會微跑，貼邊的句子到了投影片上就斷行。概估：**中文約 50 個全形字以內、英文約 100 個字元以內**（粗體字較寬，要再少一點）。
   - 驗單行用量的：數結語帶文字的行框數（Range `getClientRects()` 的不同 top 值）＝1，並記下文字實寬對照 985px。
@@ -296,6 +329,7 @@ s.addImage({path:LOGO, x:u(96), y:u(620), h:u(H), w:u(H*R)});   // 寬一律由�
 - 為了套用範例版面硬湊內容（非數字主題硬塞大數字）→ 版面服務內容，不是反過來。
 - 淺色當小內文 → 低對比、會糊。
 - **結語帶換成兩行**（2026-09-14 Novartis 提案 P11：一句塞兩個子句，124 字元斷行）→ 改文案壓到一行、文字實寬 ≤ 985px，不縮字、不加高。
+- **頁首用舊字級，或兩套混用**（主標 48pt、eyebrow 20pt 放進 Google 簡報；或把 Google 的 32pt 小橘字搬進 Keynote）→ 照「內容頁框架」的頁首表依輸出格式整套套用。兩套是 2026-12-04 Hsing 在 Google 簡報與 Keynote 成品上各自調的，刻意不同。
 - **結語帶貼著頁尾、副標下方卻空一大段** → 內容起點太低、一路往下擠。內容上收到副標下方約 20px，結語帶下緣離頁尾 ≥30px（見「內容頁框架」垂直節奏表）。
 - 封底收尾標題太長 / 換行 → 擠到聯絡人。標題要簡短（1 行）。
 - **交付「截圖 / 圖片版」的投影片 → 嚴重錯誤**，使用者完全無法修改。任何 PPTX / Keynote / Google 簡報都必須是原生可編輯物件（見「產出與轉檔」硬性要求）；用 pptxgenjs 重建，別截圖。

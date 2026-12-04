@@ -21,7 +21,7 @@ FAIL=0
 for f in "$TMP"/t/*.html; do
   name="$(basename "$f" .html)"
   shot="$TMP/$name.png"
-  "$CHROME" --headless --disable-gpu --hide-scrollbars --window-size=1280,720 \
+  "$CHROME" --headless --disable-gpu --hide-scrollbars --use-mock-keychain --window-size=1280,720 \
     --screenshot="$shot" "file://$f" 2>/dev/null
   if [ "$MODE" = "--update" ]; then
     cp "$shot" "$GOLDEN/$name.png"
